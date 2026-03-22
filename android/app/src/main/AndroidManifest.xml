@@ -16,6 +16,9 @@
     <!-- Push notifications (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Vibration for sensor feedback -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <application
         android:name=".BrewGoApplication"
         android:allowBackup="true"

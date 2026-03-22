@@ -1,7 +1,14 @@
 package com.brewgo.fragment;
 
+import android.content.Context;
 import android.content.Intent;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
 import android.os.Bundle;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,6 +26,7 @@ import com.brewgo.model.Category;
 import com.brewgo.model.Product;
 import com.brewgo.network.ApiClient;
 import com.brewgo.network.ApiService;
+import com.brewgo.util.ShakeDetector;
 import com.brewgo.util.SharedPrefManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -30,6 +38,9 @@ import retrofit2.Response;
 public class HomeFragment extends Fragment {
 
     private FragmentHomeBinding binding;
+    private SensorManager sensorManager;
+    private Sensor accelerometer;
+    private ShakeDetector shakeDetector;
 
     @Nullable
     @Override
@@ -42,6 +53,29 @@ public class HomeFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        // ----- Accelerometer: Shake to Refresh -----
+        sensorManager = (SensorManager) requireContext().getSystemService(Context.SENSOR_SERVICE);
+        accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+        shakeDetector = new ShakeDetector(() -> {
+            if (binding == null) return;
+            // Haptic feedback
+            Vibrator vib;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                VibratorManager vm = (VibratorManager) requireContext().getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                vib = vm.getDefaultVibrator();
+            } else {
+                vib = (Vibrator) requireContext().getSystemService("vibrator");
+            }
+            if (vib != null) vib.vibrate(VibrationEffect.createOneShot(150, VibrationEffect.DEFAULT_AMPLITUDE));
+
+            Toast.makeText(getContext(), "\uD83D\uDD04 Refreshing...", Toast.LENGTH_SHORT).show();
+            binding.swipeRefresh.setRefreshing(true);
+            loadData();
+            binding.swipeRefresh.postDelayed(() -> {
+                if (binding != null) binding.swipeRefresh.setRefreshing(false);
+            }, 1200);
+        });
 
         // Personalized greeting
         String name = SharedPrefManager.getInstance(requireContext()).getUserName();
@@ -152,6 +186,20 @@ public class HomeFragment extends Fragment {
             intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT, product);
             startActivity(intent);
         }));
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (accelerometer != null) {
+            sensorManager.registerListener(shakeDetector, accelerometer, SensorManager.SENSOR_DELAY_UI);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        sensorManager.unregisterListener(shakeDetector);
     }
 
     @Override

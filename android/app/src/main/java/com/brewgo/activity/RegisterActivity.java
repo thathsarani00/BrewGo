@@ -10,6 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import com.brewgo.R;
 import com.brewgo.databinding.ActivityRegisterBinding;
 import com.brewgo.model.User;
@@ -164,7 +165,7 @@ public class RegisterActivity extends AppCompatActivity {
         message.setText(messageText);
         button.setText("Try Again");
         button.setBackgroundResource(R.drawable.bg_dialog_button_outline);
-        button.setTextColor(getResources().getColor(R.color.colorPrimary));
+        button.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary));
 
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setView(dialogView)

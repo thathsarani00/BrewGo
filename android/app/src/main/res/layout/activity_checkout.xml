@@ -182,6 +182,45 @@
                         android:textStyle="bold"
                         android:layout_marginStart="8dp" />
                 </LinearLayout>
+
+                <!-- Google Map for picking delivery location -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <androidx.fragment.app.FragmentContainerView
+                            android:id="@+id/mapCheckout"
+                            android:name="com.google.android.gms.maps.SupportMapFragment"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <!-- Center pin overlay (always centered) -->
+                        <ImageView
+                            android:id="@+id/ivCenterPin"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_location"
+                            android:contentDescription="Pin"
+                            app:tint="@color/colorAccent" />
+                    </FrameLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Drag map to adjust pin location"
+                    android:textColor="@color/textSecondary"
+                    android:textSize="12sp"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
 
             <!-- ══ 3. Pickup info card (hidden by default) ═══ -->

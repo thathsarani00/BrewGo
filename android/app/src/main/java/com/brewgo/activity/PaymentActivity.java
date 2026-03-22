@@ -261,6 +261,7 @@ public class PaymentActivity extends AppCompatActivity {
         });
     }
 
+    @SuppressWarnings("deprecation")
     private void launchPayHere(String merchantId, String hash, String formattedAmount, String currency) {
         SharedPrefManager prefs = SharedPrefManager.getInstance(this);
 

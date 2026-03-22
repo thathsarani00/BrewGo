@@ -132,6 +132,7 @@ public class DeliveryTrackingActivity extends AppCompatActivity implements OnMap
                 });
     }
 
+    @SuppressWarnings("deprecation")
     private void parseDeliveryDestination(String address) {
         if (address == null || address.isEmpty()) return;
         // Try to geocode the address for destination marker

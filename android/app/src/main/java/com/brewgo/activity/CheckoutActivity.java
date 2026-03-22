@@ -10,6 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import com.brewgo.R;
@@ -18,16 +19,24 @@ import com.brewgo.databinding.ActivityCheckoutBinding;
 import com.brewgo.model.CartItem;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MapStyleOptions;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
-public class CheckoutActivity extends AppCompatActivity {
+public class CheckoutActivity extends AppCompatActivity implements OnMapReadyCallback {
 
     private ActivityCheckoutBinding binding;
     private FusedLocationProviderClient fusedLocationClient;
     private CartDao cartDao;
+    private GoogleMap mMap;
     private boolean isDelivery = true;
+    private boolean mapMovedByUser = false;
     private static final int LOCATION_PERMISSION_REQUEST = 101;
 
     @Override
@@ -46,6 +55,74 @@ public class CheckoutActivity extends AppCompatActivity {
         binding.btnDetectLocation.setOnClickListener(v -> detectLocation());
         binding.btnProceed.setOnClickListener(v -> proceedToPayment());
         binding.btnBack.setOnClickListener(v -> finish());
+
+        // Initialize the map
+        SupportMapFragment mapFragment = (SupportMapFragment)
+                getSupportFragmentManager().findFragmentById(R.id.mapCheckout);
+        if (mapFragment != null) {
+            mapFragment.getMapAsync(this);
+        }
+    }
+
+    @Override
+    public void onMapReady(@NonNull GoogleMap googleMap) {
+        mMap = googleMap;
+
+        // Apply coffee-themed style
+        try {
+            mMap.setMapStyle(MapStyleOptions.loadRawResourceStyle(this, R.raw.map_style));
+        } catch (Exception ignored) {}
+
+        mMap.getUiSettings().setMyLocationButtonEnabled(false);
+        mMap.getUiSettings().setMapToolbarEnabled(false);
+        mMap.getUiSettings().setZoomControlsEnabled(false);
+
+        // Default to Colombo, Sri Lanka
+        LatLng defaultLoc = new LatLng(6.9271, 79.8612);
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(defaultLoc, 14f));
+
+        // When user drags the map (pin stays centered), reverse-geocode on idle
+        mMap.setOnCameraIdleListener(() -> {
+            LatLng center = mMap.getCameraPosition().target;
+            reverseGeocodeMapCenter(center.latitude, center.longitude);
+        });
+
+        // Try to move to current location immediately
+        moveMapToCurrentLocation();
+    }
+
+    private void moveMapToCurrentLocation() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        fusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
+            if (location != null && mMap != null) {
+                LatLng pos = new LatLng(location.getLatitude(), location.getLongitude());
+                mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(pos, 16f));
+            }
+        });
+    }
+
+    @SuppressWarnings("deprecation")
+    private void reverseGeocodeMapCenter(double lat, double lng) {
+        if (!Geocoder.isPresent()) return;
+        new Thread(() -> {
+            try {
+                Geocoder geocoder = new Geocoder(this, Locale.getDefault());
+                List<Address> addresses = geocoder.getFromLocation(lat, lng, 1);
+                if (addresses != null && !addresses.isEmpty()) {
+                    Address addr = addresses.get(0);
+                    StringBuilder sb = new StringBuilder();
+                    for (int i = 0; i <= addr.getMaxAddressLineIndex(); i++) {
+                        if (i > 0) sb.append(", ");
+                        sb.append(addr.getAddressLine(i));
+                    }
+                    String readable = sb.toString();
+                    runOnUiThread(() -> binding.etAddress.setText(readable));
+                }
+            } catch (IOException ignored) {}
+        }).start();
     }
 
     // ── Tabs ──────────────────────────────────────────────────────────────────
@@ -150,6 +227,11 @@ public class CheckoutActivity extends AppCompatActivity {
         fusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
             if (location != null) {
                 reverseGeocode(location.getLatitude(), location.getLongitude());
+                // Also move the map to current location
+                if (mMap != null) {
+                    LatLng pos = new LatLng(location.getLatitude(), location.getLongitude());
+                    mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(pos, 16f));
+                }
             } else {
                 Toast.makeText(this, "Could not detect location. Please enter manually.",
                         Toast.LENGTH_SHORT).show();
@@ -157,6 +239,7 @@ public class CheckoutActivity extends AppCompatActivity {
         });
     }
 
+    @SuppressWarnings("deprecation")
     private void reverseGeocode(double lat, double lng) {
         if (!Geocoder.isPresent()) {
             binding.etAddress.setText(lat + ", " + lng);

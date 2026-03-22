@@ -59,14 +59,14 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
 
         holder.btnIncrease.setOnClickListener(v -> {
             item.setQuantity(item.getQuantity() + 1);
-            notifyItemChanged(holder.getAdapterPosition());
+            notifyItemChanged(holder.getBindingAdapterPosition());
             onChange.onChange(item);
         });
 
         holder.btnDecrease.setOnClickListener(v -> {
             if (item.getQuantity() > 1) {
                 item.setQuantity(item.getQuantity() - 1);
-                notifyItemChanged(holder.getAdapterPosition());
+                notifyItemChanged(holder.getBindingAdapterPosition());
                 onChange.onChange(item);
             } else {
                 onRemove.onRemove(item);

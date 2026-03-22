@@ -49,7 +49,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
 
         holder.tvName.setOnClickListener(v -> {
             int prev = selectedPosition;
-            selectedPosition = holder.getAdapterPosition();
+            selectedPosition = holder.getBindingAdapterPosition();
             notifyItemChanged(prev);
             notifyItemChanged(selectedPosition);
             listener.onCategoryClick(category.getId());
