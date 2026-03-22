@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="8dp">
+
+    <!-- Qty badge -->
+    <TextView
+        android:id="@+id/tvQty"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:gravity="center"
+        android:background="@drawable/bg_qty_button"
+        android:textColor="@color/textPrimary"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="2" />
+
+    <!-- Product name -->
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:textColor="@color/textPrimary"
+        android:textSize="14sp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        tools:text="Cappuccino" />
+
+    <!-- Item subtotal -->
+    <TextView
+        android:id="@+id/tvItemTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/textSecondary"
+        android:textSize="14sp"
+        tools:text="LKR 800.00" />
+
+</LinearLayout>

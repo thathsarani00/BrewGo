@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>BrewGo Backend</display-name>
+
+    <!-- ══════════════════════════════════════
+         Filters
+    ══════════════════════════════════════ -->
+    <filter>
+        <filter-name>CorsFilter</filter-name>
+        <filter-class>com.brewgo.filter.CorsFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>CorsFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>com.brewgo.filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/api/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ══════════════════════════════════════
+         Auth
+    ══════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.brewgo.servlet.RegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/api/auth/register</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.brewgo.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/api/auth/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- ══════════════════════════════════════
+         Categories
+    ══════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>CategoryServlet</servlet-name>
+        <servlet-class>com.brewgo.servlet.CategoryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CategoryServlet</servlet-name>
+        <url-pattern>/api/categories</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CategoryServlet</servlet-name>
+        <url-pattern>/api/categories/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ══════════════════════════════════════
+         Products
+    ══════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>ProductServlet</servlet-name>
+        <servlet-class>com.brewgo.servlet.ProductServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProductServlet</servlet-name>
+        <url-pattern>/api/products</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductServlet</servlet-name>
+        <url-pattern>/api/products/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ══════════════════════════════════════
+         Orders
+    ══════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>OrderServlet</servlet-name>
+        <servlet-class>com.brewgo.servlet.OrderServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OrderServlet</servlet-name>
+        <url-pattern>/api/orders</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>OrderServlet</servlet-name>
+        <url-pattern>/api/orders/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ══════════════════════════════════════
+         Payments
+    ══════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>PaymentServlet</servlet-name>
+        <servlet-class>com.brewgo.servlet.PaymentServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PaymentServlet</servlet-name>
+        <url-pattern>/api/payments/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ══════════════════════════════════════
+         Riders
+    ══════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>RiderServlet</servlet-name>
+        <servlet-class>com.brewgo.servlet.RiderServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RiderServlet</servlet-name>
+        <url-pattern>/api/riders</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>RiderServlet</servlet-name>
+        <url-pattern>/api/riders/*</url-pattern>
+    </servlet-mapping>
+
+    <!-- ══════════════════════════════════════
+         Delivery / Tracking
+    ══════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>TrackingServlet</servlet-name>
+        <servlet-class>com.brewgo.servlet.TrackingServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TrackingServlet</servlet-name>
+        <url-pattern>/api/delivery</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>TrackingServlet</servlet-name>
+        <url-pattern>/api/delivery/*</url-pattern>
+    </servlet-mapping>
+
+</web-app>

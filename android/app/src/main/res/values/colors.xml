@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="colorPrimary">#2C1A0E</color>
+    <color name="colorPrimaryDark">#2C1209</color>
+    <color name="colorAccent">#D4843A</color>
+    <!-- Backgrounds -->
+    <color name="headerBg">#2C1A0E</color>
+    <color name="bottomNavBg">#1A0A02</color>
+    <color name="cardBackground">#FAF6F1</color>
+    <color name="screenBg">#F0E8DF</color>
+    <!-- Text -->
+    <color name="textOnDark">#F5E6D3</color>
+    <color name="textOnDarkSecondary">#C4A882</color>
+    <color name="textPrimary">#1A0A02</color>
+    <color name="textSecondary">#7A6552</color>
+    <!-- Accent -->
+    <color name="priceOrange">#D4843A</color>
+    <color name="ratingYellow">#F5A623</color>
+    <!-- Category pills -->
+    <color name="categorySelected">#3D1F0D</color>
+    <color name="categoryUnselected">#EBD9C8</color>
+    <!-- Other -->
+    <color name="divider">#E0D0C0</color>
+    <color name="stepInactive">#BDBDBD</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <!-- Order status -->
+    <color name="statusGreen">#2E7D32</color>
+    <color name="statusOrange">#E65100</color>
+    <color name="statusBlue">#1565C0</color>
+    <color name="statusRed">#C62828</color>
+</resources>

@@ -1,0 +1,33 @@
+# Environment secrets – never commit
+.env
+
+# Android
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/google-services.json
+
+# Backend build output
+backend/target/
+backend/bin/target/
+
+# Firebase service account key
+**/firebase-service-account.json
+
+# Admin panel
+admin-panel/node_modules/
+admin-panel/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+docker-build.log
+
+# OS
+Thumbs.db
+.DS_Store

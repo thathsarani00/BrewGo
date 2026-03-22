@@ -1,0 +1,51 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: brewgo_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: brewgo_db
+      MYSQL_USER: brewgo
+      MYSQL_PASSWORD: brewgo123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: brewgo_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/brewgo_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      DB_USERNAME: brewgo
+      DB_PASSWORD: brewgo123
+      # PayHere credentials – override these with your real values or use a .env file
+      PAYHERE_MERCHANT_ID: "${PAYHERE_MERCHANT_ID:-}"
+      PAYHERE_MERCHANT_SECRET: "${PAYHERE_MERCHANT_SECRET}"
+    ports:
+      - "8080:8080"
+
+  admin-panel:
+    build:
+      context: ./admin-panel
+    container_name: brewgo_admin
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  mysql_data:
